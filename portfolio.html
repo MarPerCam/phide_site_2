@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+
+    <link rel="icon" type="image/png" href="assets/favicon.jpg">
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Portfólio • Phide</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .portfolio-hero{padding:28px 0 0 0}
+    .gallery-full{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    @media (max-width:980px){.gallery-full{grid-template-columns:1fr}}
+    .gallery-full img{width:100%;height:auto;display:block;border-radius:12px;object-fit:cover;cursor:zoom-in}
+    .header-min{padding:10px 0;border-bottom:1px solid #e7eef6;background:#fff;position:sticky;top:0;z-index:10}
+    .header-min .container{display:flex;gap:12px;align-items:center}
+    .header-min .brand{display:flex;gap:8px;align-items:center;font-weight:700}
+    .brand-logo{width:36px;height:36px;border-radius:10px;object-fit:contain;background:#fff}
+  </style>
+</head>
+<body>
+  <header class="header-min">
+    <div class="container">
+      <img class="brand-logo" src="assets/logo-phide.jpg" alt="Phide">
+      <div class="brand">Phide • Portfólio</div>
+    </div>
+  </header>
+
+  <main class="section portfolio-hero">
+    <div class="container">
+      <header class="section-head"><h2>Todas as artes</h2></header>
+      <div class="gallery-full">
+        <img src="assets/art-01.jpg" alt="Arte 01" class="reveal">
+        <img src="assets/art-02.jpg" alt="Arte 02" class="reveal">
+        <img src="assets/art-03.jpg" alt="Arte 03" class="reveal">
+        <img src="assets/art-04.jpg" alt="Arte 04" class="reveal">
+        <img src="assets/art-05.jpg" alt="Arte 05" class="reveal">
+        <img src="assets/art-06.jpg" alt="Arte 06" class="reveal">
+        <img src="assets/art-07.jpg" alt="Arte 07" class="reveal">
+        <img src="assets/art-08.png" alt="Arte 08" class="reveal">
+        <img src="assets/art-09.png" alt="Arte 09" class="reveal">
+      </div>
+    </div>
+  </main>
+
+  <!-- Lightbox (reuse) -->
+  <div id="lightbox-overlay" class="lb-overlay" aria-hidden="true">
+    <img id="lightbox-img" class="lb-img" alt="Visualização do portfólio">
+    <button class="lb-close" aria-label="Fechar">×</button>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    document.querySelectorAll('.gallery-full img').forEach(function(el){
+      el.addEventListener('click', function(){
+        var overlay = document.getElementById('lightbox-overlay');
+        var img = document.getElementById('lightbox-img');
+        img.src = el.src; img.alt = el.alt;
+        overlay.classList.add('show');
+        overlay.setAttribute('aria-hidden','false');
+      });
+    });
+  </script>
+</body>
+</html>
