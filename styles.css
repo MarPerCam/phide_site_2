@@ -1104,7 +1104,10 @@ body {
 
 .cta-card:hover {
   transform: translateY(-5px);
-  background: rgba(255, 255, 255, 0.2);
+  background: #e2fcff;
+  /* White background for readability */
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+  /* Diffuse and prominent shadow */
   border-color: #0075ba;
 }
 
